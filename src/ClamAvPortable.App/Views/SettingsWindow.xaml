@@ -1,0 +1,51 @@
+<Window x:Class="ClamAvPortable.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Settings}" MinWidth="620" MinHeight="560" Width="700" Height="720"
+        FlowDirection="{DynamicResource AppFlowDirection}" Background="{StaticResource CanvasBrush}" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="20">
+    <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,12,0,0" Content="{DynamicResource Close}" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" IsCancel="True"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+
+      <!-- A: virus database (freshclam) -->
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+        <TextBlock Text="{DynamicResource SectionDatabase}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Content="{DynamicResource UpdateDbNow}" Command="{Binding UpdateDbCommand}"/>
+        <ProgressBar Height="8" Margin="0,10,0,0" Minimum="0" Maximum="100" Value="{Binding Percent}" IsIndeterminate="{Binding IsBusy}" Foreground="{StaticResource PrimaryBrush}"/>
+        <TextBlock Text="{Binding DbStatus}" Margin="0,6,0,6" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+        <ListBox ItemsSource="{Binding Log}" Height="120" AutomationProperties.Name="{DynamicResource SectionDatabase}"><ListBox.ItemTemplate><DataTemplate><TextBlock Style="{StaticResource Tech}" Text="{Binding}"/></DataTemplate></ListBox.ItemTemplate></ListBox>
+      </StackPanel></Border>
+
+      <!-- B: engine and GUI updates are separate mechanisms -->
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+        <TextBlock Text="{DynamicResource SectionApplication}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <TextBlock Text="{DynamicResource EngineUpdates}" FontWeight="SemiBold"/>
+        <Button HorizontalAlignment="Left" Margin="0,6,0,6" Content="{DynamicResource CheckEngine}" Command="{Binding CheckEngineCommand}"/>
+        <TextBlock Text="{Binding EngineStatus}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock Text="{DynamicResource GuiUpdates}" FontWeight="SemiBold" Margin="0,12,0,4"/>
+        <TextBlock Text="{Binding GuiStatus}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+      </StackPanel></Border>
+
+      <!-- C: language -->
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12"><StackPanel>
+        <TextBlock Text="{DynamicResource SectionLanguage}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <RadioButton GroupName="lang" Content="{DynamicResource LangEnglish}" IsChecked="{Binding IsEnglish, Mode=TwoWay}" Margin="0,0,0,4"/>
+        <RadioButton GroupName="lang" Content="{DynamicResource LangArabic}" IsChecked="{Binding IsArabic, Mode=TwoWay}"/>
+      </StackPanel></Border>
+
+      <!-- D: general (only options that have a real effect) -->
+      <Border Style="{StaticResource Card}"><StackPanel>
+        <TextBlock Text="{DynamicResource SectionGeneral}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <CheckBox Content="{DynamicResource ActionAsk}" IsChecked="{Binding ActionAsk}" Margin="0,0,0,4"/>
+        <CheckBox Content="{DynamicResource DetectPua}" IsChecked="{Binding DetectPua}" Margin="0,0,0,4"/>
+        <CheckBox Content="{DynamicResource DetectMacros}" IsChecked="{Binding AlertMacros}" Margin="0,0,0,4"/>
+        <CheckBox Content="{DynamicResource AlertEncrypted}" IsChecked="{Binding AlertEncrypted}" Margin="0,0,0,8"/>
+        <TextBlock Text="{DynamicResource Exclusions}" Margin="0,0,0,4"/>
+        <TextBox Text="{Binding ExcludeText, UpdateSourceTrigger=LostFocus}" AcceptsReturn="True" Height="70" FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Exclusions}"/>
+        <TextBlock Text="{DynamicResource ExclusionWarn}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+        <TextBlock Text="{DynamicResource PortableData}" Style="{StaticResource Muted}"/>
+        <TextBlock Style="{StaticResource Tech}" Text="{Binding DataFolder}"/>
+      </StackPanel></Border>
+    </StackPanel></ScrollViewer>
+  </DockPanel>
+</Window>

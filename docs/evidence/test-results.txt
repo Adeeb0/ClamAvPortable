@@ -1,0 +1,45 @@
+PASS  parser: OK line
+PASS  parser: FOUND with .UNOFFICIAL suffix
+PASS  parser: Windows drive path with colon and spaces
+PASS  parser: Arabic path
+PASS  parser: file error / moved / warnings / summary
+PASS  exit codes: 0 clean, 1 infected, 2 error, other=error, cancel wins
+PASS  args: flags present, paths never become flags, spaces stay one argument
+PASS  args: Remove refused without confirmation; Move needs a directory
+PASS  progress: byte-weighted percent, no value before first result
+PASS  progress: ETA withheld until sample is defensible, then computed
+PASS  progress: resync after an engine-skipped file; tolerate mangled non-ASCII names
+PASS  paths: traversal blocked, quarantine overlap detected, safe file names
+PASS  settings: roundtrip, corrupt file => defaults + .bad kept, bad language => en
+PASS  portable: writable check passes in temp, fails on a file-as-directory
+PASS  quarantine: GUID name, hash recorded, restore verifies hash and never overwrites, tamper refused
+PASS  report: CSV quoting and spreadsheet-formula neutralisation
+PASS  gate: scan/update are mutually exclusive and release on dispose
+PASS  engine update check: parses official redirect; rejects off-repo redirect (stubbed HTTP)
+PASS  localization: EN and AR resource dictionaries define exactly the same keys (no missing/extra strings)
+PASS  versions: parse tags, order, rc < final, reject junk
+PASS  sources: only official https GitHub release URLs are trusted; asset name is exact
+PASS  database: parses CVD header; flags corrupt; main+daily required for 'usable'
+PASS  freshclam: percent + network-problem classification
+PASS  pgp: valid RSA/SHA-256 detached signature (gpg-made) verifies
+PASS  pgp: valid RSA/SHA-1 detached signature (the digest ClamAV's .sig files use) verifies
+PASS  pgp: tampered file is rejected
+PASS  pgp: signature from a different (unpinned) key is rejected
+PASS  pgp: FAIL CLOSED when no pinned key is configured
+PASS  pgp: real ClamAV 1.5.4 .sig parses; issuer key id extracted; refused without pinned official key
+PASS  engine: required files present in the official package
+PASS  engine: clean file => exit 0, Clean, progress reaches 100%
+PASS  engine: EICAR detected by the real engine => exit 1, InfectedFound, finding parsed
+PASS  engine: Arabic-named folder + spaces are scanned (all 3 files accounted for, progress 100%)
+      engine --move moved=False
+PASS  engine: --move never produces a FALSE success: either the file moved, or the engine error is surfaced and no action is claimed
+PASS  quarantine (GUI-side): scan report-only, then quarantine the finding for real and restore it intact
+PASS  engine: quarantine folder inside the scan target is refused before any scan starts
+PASS  engine: missing database => refuse to scan with a clear reason (no silent clean result)
+PASS  engine: nonexistent target is reported as an issue, not a crash or a false 'clean'
+PASS  engine: corrupted database file => engine error exit 2 => OperationalError
+PASS  engine: cancellation stops the real process promptly and leaves no orphan
+      freshclam exit=11 network=True lines=14 first='ClamAV update process started at Thu Oct 22 02:31:24 2026'
+PASS  freshclam: offline run is classified Failed + network problem, never Success; DB stays unusable
+
+RESULT: 41 passed, 0 failed, 0 skipped (of 41)

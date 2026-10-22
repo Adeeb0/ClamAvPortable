@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows 10 compatible: net8.0-windows (WPF) runs on Windows 10 1607+. NOT built in the authoring sandbox (no NuGet/WindowsDesktop pack). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ClamAV-Portable</AssemblyName>
+    <RootNamespace>ClamAvPortable.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <UseAppHost>true</UseAppHost>
+    <PublishSingleFile>false</PublishSingleFile>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\ClamAvPortable.Core\ClamAvPortable.Core.csproj" /></ItemGroup>
+</Project>
